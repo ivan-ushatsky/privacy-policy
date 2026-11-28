@@ -68,22 +68,24 @@
     <main>
       <h1>MockMate privacy policy</h1>
 
-      <p>Effective date: 2026-08-12</p>
+      <p>Effective date: 2026-11-28</p>
 
       <h2>What data MockMate accesses</h2>
 
       <p>
         MockMate reads the URL and HTTP method of <code>fetch</code> and
-        <code>XMLHttpRequest</code> calls made by the web page in the current tab, solely to check
-        whether a user-defined mock rule matches. Nothing else about the request is read: not its
-        body, not its headers, not cookies or authentication tokens. The URL and method are
-        processed in memory and are never stored or transmitted; they appear only in diagnostic
-        messages printed to the browser's developer console.
+        <code>XMLHttpRequest</code> calls made by the web page in the current tab to check whether a
+        user-defined mock rule matches and, when Network recording is enabled, to display the
+        request in the Network tab. MockMate does not read request bodies, request headers, cookies,
+        or form fields directly.
       </p>
 
       <p>
-        When a request does not match any rule, it is sent to the network untouched and MockMate
-        does not inspect the response.
+        When Network recording is enabled, MockMate reads the status, headers, content type, and
+        textual body of completed native responses so that they can be inspected and added as mocks
+        from the Network tab. Responses returned by a mock are not recorded. URLs, response headers,
+        and response bodies may contain personal or sensitive information supplied by the website or
+        its server.
       </p>
 
       <h2>What data MockMate stores</h2>
@@ -95,41 +97,48 @@
 
       <ul>
         <li>
-          Your mock configuration — route names, URL patterns, HTTP methods, and mock response data
-          (status codes, headers, body text, delay values) that you enter manually in the extension
-          editor. This is stored in <code>chrome.storage.local</code> and persists until you delete
-          it or uninstall the extension. Because mock response bodies can be large, the extension
-          declares the <code>unlimitedStorage</code> permission so that saving is not cut off by the
-          browser's default 10 MB storage quota. This affects only how much data may be kept on your
-          own device; it does not change what is stored or where.
+          Your mock data — group and request names, URLs, HTTP methods, and responses (status codes,
+          headers, body text, delay values) that you enter manually in the extension editor. This is
+          stored in the extension's IndexedDB database and persists until you delete it, clear the
+          extension data, or uninstall the extension.
         </li>
         <li>
-          A per-tab on/off flag stored in <code>chrome.storage.session</code>, cleared automatically
-          when the browser is closed.
+          Your interface preferences — language, theme, collapsed groups, and the widths of the
+          resizable panels — stored in the extension's IndexedDB database until you clear the
+          extension data or uninstall it.
         </li>
         <li>
-          Your language and theme preferences, stored in <code>chrome.storage.local</code> and
-          mirrored in the extension page's own <code>localStorage</code> so the extension pages
-          render in the right language and theme without flicker.
+          Per-tab runtime state — whether mocking and Network recording are enabled, the number of
+          matched requests, and the selected request and response in an open editor — stored
+          temporarily in <code>chrome.storage.session</code>. Chrome clears this state when the
+          extension is disabled, reloaded, or updated, and when the browser restarts.
         </li>
         <li>
-          Interface layout values — the widths of the resizable panels on the options page — stored
-          in the extension page's <code>localStorage</code>.
+          Recorded Network entries containing request URLs and response data — stored locally in the
+          extension's IndexedDB database. Network entries are removed when the tab is closed, the
+          page is reloaded, or the browser next starts.
         </li>
       </ul>
 
       <p>
-        The extension can import and export a configuration as a JSON file. Both directions are
-        started by you and stay on your device: importing reads a file you pick, exporting saves a
-        file through the browser's normal download flow.
+        When upgrading from MockMate 1.5, the extension reads its own legacy mocks and preferences
+        from <code>chrome.storage.local</code> and its extension pages'
+        <code>window.localStorage</code>, moves them to IndexedDB, and removes the legacy values
+        after a successful migration.
+      </p>
+
+      <p>
+        The extension can import and export mocks as a JSON file. Both directions are started by you
+        and stay on your device: importing reads a file you pick, exporting saves a file through the
+        browser's normal download flow.
       </p>
 
       <h2>What data MockMate does not collect</h2>
 
       <p>
-        MockMate does not collect, transmit, or share any personal data, browsing history, form
-        inputs, cookies, authentication tokens, or any other information about you or the pages you
-        visit. The extension makes no outbound network requests of its own.
+        MockMate does not transmit recorded request or response data to the developer or any third
+        party. All processing and storage described above happen locally on your device. The
+        extension has no back-end service and makes no outbound network requests of its own.
       </p>
 
       <h2>Third parties</h2>
@@ -142,10 +151,8 @@
       <h2>Data deletion</h2>
 
       <p>
-        You can delete individual routes and response variants inside the extension at any time. To
-        remove everything at once, open <code>chrome://extensions</code>, click "Details" on
-        MockMate and select "Clear data". Uninstalling the extension deletes all of its stored data
-        as well.
+        You can delete individual groups, requests, and responses inside the extension at any time.
+        Uninstalling the extension deletes all of its stored data.
       </p>
 
       <h2>Contact</h2>
